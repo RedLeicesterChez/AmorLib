@@ -18,6 +18,21 @@ internal static class TerminalPatches
     {
         LevelAPI.OnAfterBuildBatch += OnAfterBatchBuild;
         LevelAPI.OnLevelCleanup += OnLevelCleanup;
+        LevelAPI.OnEnterLevel += OnEnterLevel;
+    }
+    
+    private static void OnEnterLevel()
+    {
+        foreach (var zone in Builder.CurrentFloor.allZones)
+        {
+            foreach (var term in zone.TerminalsSpawnedInZone)
+            {
+                if (term.m_terminalItem.SpawnNode == null)
+                {
+                    term.m_terminalItem.SpawnNode = CourseNodeUtil.GetCourseNode(term.m_position);
+                }
+            }
+        }
     }
 
     private static void OnAfterBatchBuild(LG_Factory.BatchName batch)
